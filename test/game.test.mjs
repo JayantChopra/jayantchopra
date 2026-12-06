@@ -249,7 +249,7 @@ for (const name of ['products', 'developers', 'businesses', 'resources']) {
 for (const org of ['stanwith', 'graypass-org']) assert.ok(html.includes(`href="https://github.com/${org}"`));
 assert.match(html, /86 percent commits, 13 percent pull requests, 1 percent code review/);
 assert.match(html, /December <span>2026<\/span>/);
-assert.match(html, /Created 4 commits in 1 repository/);
+assert.match(html, /Created 5 commits in 1 repository/);
 assert.match(html, /2 contributions in private repositories/);
 assert.ok(html.includes(`${contributions.total.toLocaleString('en-US')} contributions in the last year`));
 
@@ -261,10 +261,10 @@ assert.equal(cells.map(cell => cell[1]).join(''), contributions.levels);
 for (const [index, cell] of cells.entries()) {
   assert.equal(cell[2], new Date(Date.parse(contributions.start) + index * 86400000).toISOString().slice(0, 10), 'Snapshot cells must be chronological');
 }
-assert.match(html, /grid-column:2 \/ span 3">Dec/);
-assert.match(html, /grid-column:10 \/ span 3">Feb/, 'Sunday month boundaries label the preceding week');
-assert.match(html, /grid-column:14 \/ span 3">Mar/);
-assert.match(html, /grid-column:41 \/ span 3">Sep/, 'Final month must fit inside the calendar');
+assert.match(html, /grid-column:1 \/ span 3">Dec/);
+assert.match(html, /grid-column:9 \/ span 3">Feb/, 'Sunday month boundaries label the preceding week');
+assert.match(html, /grid-column:13 \/ span 3">Mar/);
+assert.match(html, /grid-column:40 \/ span 3">Sep/, 'Final month must fit inside the calendar');
 const monthCells = [...html.matchAll(/grid-column:(\d+) \/ span (\d+)">[A-Z][a-z]{2}/g)];
 assert.ok(monthCells.every(([, column, span]) => Number(column) + Number(span) <= 54), 'Month labels must stay within the 53-week grid');
 assert.ok(monthCells.every(([, , span]) => Number(span) > 1), 'Single-column months must not display a clipped label');
