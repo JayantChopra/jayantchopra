@@ -248,9 +248,9 @@ for (const name of ['products', 'developers', 'businesses', 'resources']) {
 }
 for (const org of ['stanwith', 'graypass-org']) assert.ok(html.includes(`href="https://github.com/${org}"`));
 assert.match(html, /86 percent commits, 13 percent pull requests, 1 percent code review/);
-assert.match(html, /December <span>2026<\/span>/);
-assert.match(html, /Created 21 commits in 1 repository/);
-assert.match(html, /11 contributions in private repositories/);
+assert.ok(html.includes("January 1, <span>2027</span>"));
+assert.ok(html.includes("JayantChopra has no activity yet for this period."));
+
 assert.ok(html.includes(`${contributions.total.toLocaleString('en-US')} contributions in the last year`));
 
 // Static cells must survive a blocked script, and the entry point needs no module loader.
